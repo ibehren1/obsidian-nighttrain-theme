@@ -4,6 +4,10 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    ignore:
+      # stylelint-config-obsidianmd only supports stylelint 17
+      - dependency-name: "stylelint"
+        versions: [">=18"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
