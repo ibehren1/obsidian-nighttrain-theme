@@ -24,12 +24,12 @@
 	--color-base-30: #2b3037;
 	--color-base-35: #373d46;
 	--color-base-40: #4a525d;
-	--color-base-50: #7b828c;
-	--color-base-60: #8b929c;
+	--color-base-50: #949ba5;
+	--color-base-60: #9aa1ab;
 	--color-base-70: #a3a9b2;
 	--color-base-100: #d5d8dc;
-	--color-red: #ef5b5b;
-	--color-red-rgb: 239, 91, 91;
+	--color-red: #f37a7a;
+	--color-red-rgb: 243, 122, 122;
 	--color-orange: #e8894a;
 	--color-orange-rgb: 232, 137, 74;
 	--color-yellow: #f4c21a;
@@ -38,10 +38,10 @@
 	--color-green-rgb: 83, 189, 135;
 	--color-cyan: #4fb8c4;
 	--color-cyan-rgb: 79, 184, 196;
-	--color-blue: #5a9af0;
-	--color-blue-rgb: 90, 154, 240;
-	--color-purple: #a58be8;
-	--color-purple-rgb: 165, 139, 232;
+	--color-blue: #6aa4f2;
+	--color-blue-rgb: 106, 164, 242;
+	--color-purple: #ad96eb;
+	--color-purple-rgb: 173, 150, 235;
 	--color-pink: #e07fb0;
 	--color-pink-rgb: 224, 127, 176;
 }
@@ -62,13 +62,26 @@
 	--text-on-accent: #15171a;
 	--text-highlight-bg: color-mix(in srgb, var(--color-yellow) 26%, transparent);
 	--caret-color: var(--interactive-accent);
-	--input-shadow: 0 0 0 1px var(--background-modifier-border-hover);
-	--input-shadow-hover: 0 0 0 1px var(--background-modifier-border-focus);
+
+	/* Edges that identify a control need 3:1 contrast (WCAG 1.4.11) */
+	--nighttrain-control-border: #6e7580;
+	--background-modifier-border-focus: var(--color-base-60);
+	--input-shadow: 0 0 0 1px var(--nighttrain-control-border);
+	--input-shadow-hover: 0 0 0 1px var(--color-base-60);
+	--toggle-background: var(--nighttrain-control-border);
+
+	/* Dark enough that text, links and code stay at 4.5:1 while selected */
+	--text-selection: #1a304d;
 	--menu-background: var(--color-base-10);
 	--ribbon-background-collapsed: var(--background-secondary);
 	--status-bar-radius: var(--radius-l) 0 0;
 	--hr-thickness: 1px;
 	--toggle-thumb-color: var(--color-base-100);
+}
+
+/* :where() keeps specificity low, so Obsidian's focus styles still win */
+:where(.theme-dark) :is(textarea, input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="datetime-local"]) {
+	border-color: var(--nighttrain-control-border);
 }
 
 /* ---------- Text ---------- */
@@ -84,10 +97,10 @@
 
 	/* Links are references: blue */
 	--link-color: var(--color-blue);
-	--link-color-hover: #85b5f5;
+	--link-color-hover: #92bdf6;
 	--link-external-color: var(--color-blue);
-	--link-external-color-hover: #85b5f5;
-	--link-decoration: none;
+	--link-external-color-hover: #92bdf6;
+	--link-decoration: underline;
 	--link-decoration-hover: underline;
 
 	/* Links to notes that don't exist yet: dashed amber */
@@ -98,7 +111,7 @@
 
 	/* Tags are outlined blue boxes, like the group nodes */
 	--tag-color: var(--color-blue);
-	--tag-color-hover: #85b5f5;
+	--tag-color-hover: #92bdf6;
 	--tag-background: color-mix(in srgb, var(--color-blue) 7%, transparent);
 	--tag-background-hover: color-mix(in srgb, var(--color-blue) 16%, transparent);
 	--tag-border-color: color-mix(in srgb, var(--color-blue) 50%, transparent);
@@ -161,12 +174,12 @@
 
 .theme-dark {
 	--table-border-color: var(--color-base-40);
-	--table-header-background: var(--color-base-60);
+	--table-header-background: #8b929c;
 	--table-header-background-hover: var(--color-base-70);
 	--table-header-color: var(--color-base-20);
 	--table-row-background-hover: color-mix(in srgb, var(--interactive-accent) 7%, transparent);
 	--table-row-alt-background-hover: color-mix(in srgb, var(--interactive-accent) 7%, transparent);
-	--graph-line: var(--color-base-35);
+	--graph-line: var(--nighttrain-control-border);
 	--graph-node: var(--color-base-60);
 	--graph-node-focused: var(--interactive-accent);
 	--graph-node-tag: var(--color-blue);
@@ -184,6 +197,14 @@
 	--link-unresolved-color: var(--table-header-color);
 	--link-decoration: underline;
 	--caret-color: var(--table-header-color);
+	--text-normal: var(--table-header-color);
+	--text-muted: var(--table-header-color);
+	--text-faint: var(--table-header-color);
+	--tag-color: var(--table-header-color);
+	--tag-color-hover: var(--table-header-color);
+	--tag-background: transparent;
+	--tag-border-color: var(--table-header-color);
+	--text-selection: color-mix(in srgb, var(--interactive-accent) 45%, transparent);
 }
 
 .theme-dark .markdown-source-view.mod-cm6 .cm-table-widget th .cm-content {
