@@ -1,0 +1,19 @@
+{
+	"nodes":[
+		{"id":"g","type":"group","x":-420,"y":-190,"width":340,"height":400,"label":"Departure"},
+		{"id":"a","type":"text","text":"**Harbour Terminus**\n23:15, platform 4","x":-380,"y":-140,"width":260,"height":110,"color":"5"},
+		{"id":"b","type":"text","text":"**Dispatch**\nBerths checked","x":-380,"y":60,"width":260,"height":110,"color":"4"},
+		{"id":"c","type":"text","text":"**Junction North**\nHold for the branch train","x":40,"y":-40,"width":260,"height":110,"color":"3"},
+		{"id":"d","type":"file","file":"Stations/Mill Bridge.md","x":440,"y":-290,"width":300,"height":260},
+		{"id":"e","type":"text","text":"**Slow order 118**\n40 km/h, two kilometres","x":440,"y":80,"width":260,"height":110,"color":"1"},
+		{"id":"f","type":"text","text":"**Summit Halt**\n06:05, first light","x":860,"y":-60,"width":260,"height":110,"color":"6"}
+	],
+	"edges":[
+		{"id":"ac","fromNode":"a","fromSide":"right","toNode":"c","toSide":"left","color":"5"},
+		{"id":"bc","fromNode":"b","fromSide":"right","toNode":"c","toSide":"left","color":"4"},
+		{"id":"cd","fromNode":"c","fromSide":"right","toNode":"d","toSide":"left","label":"on time"},
+		{"id":"ce","fromNode":"c","fromSide":"right","toNode":"e","toSide":"left","color":"1","label":"if snow"},
+		{"id":"df","fromNode":"d","fromSide":"right","toNode":"f","toSide":"left"},
+		{"id":"ef","fromNode":"e","fromSide":"right","toNode":"f","toSide":"left"}
+	]
+}

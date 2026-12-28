@@ -13,3 +13,7 @@ node_modules
 
 # Exclude macOS Finder (System Explorer) View States
 .DS_Store
+
+# Sample vault: keep the notes and theme choice, not local app state
+sample-vault/.obsidian/*
+!sample-vault/.obsidian/appearance.json

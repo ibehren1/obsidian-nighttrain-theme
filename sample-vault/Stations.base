@@ -1,0 +1,14 @@
+filters:
+  and:
+    - type == "station"
+views:
+  - type: table
+    name: All stations
+    order:
+      - file.name
+      - kilometre
+      - platforms
+      - region
+    sort:
+      - property: kilometre
+        direction: ASC
